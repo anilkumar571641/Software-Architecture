@@ -29,18 +29,23 @@ public class CustomerQueue {
      */
     public void enqueue(Customer customer) {
         // TODO: implement this method as described in the Javadoc above.
+        if (customer == null) {
+            throw new IllegalArgumentException("Customer cannot be null");
+        }
+
+        queue.offer(customer);
     }
 
     /** Removes and returns the customer at the front of the queue, or null if empty. */
     public Customer dequeue() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return queue.poll();
     }
 
     /** Returns the customer at the front of the queue without removing them, or null if empty. */
     public Customer peek() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return queue.peek();
     }
 
     /**
@@ -48,7 +53,7 @@ public class CustomerQueue {
      */
     public boolean isEmpty() {
         // TODO: implement this method as described in the Javadoc above.
-        return false; // placeholder so that the class compiles: replace it
+        return queue.isEmpty();
     }
 
     /**
@@ -56,7 +61,7 @@ public class CustomerQueue {
      */
     public int size() {
         // TODO: implement this method as described in the Javadoc above.
-        return 0; // placeholder so that the class compiles: replace it
+        return queue.size();
     }
 
     /**
@@ -66,12 +71,23 @@ public class CustomerQueue {
      */
     public boolean removeBySequenceNumber(int sequenceNumber) {
         // TODO: implement this method as described in the Javadoc above.
-        return false; // placeholder so that the class compiles: replace it
+        Iterator<Customer> iterator = queue.iterator();
+
+        while (iterator.hasNext()) {
+            Customer customer = iterator.next();
+
+            if (customer.getSequenceNumber() == sequenceNumber) {
+                iterator.remove();
+                return true;
+            }
+        }
+
+        return false;
     }
 
     /** An unmodifiable, ordered snapshot of the current queue, for display purposes. */
     public List<Customer> getQueueSnapshot() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return Collections.unmodifiableList(new ArrayList<>(queue));
     }
 }
