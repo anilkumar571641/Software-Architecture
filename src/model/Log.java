@@ -9,7 +9,6 @@ package model;
 import java.io.FileOutputStream;
 import java.io.IOException;
 import java.io.OutputStreamWriter;
-import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
@@ -42,7 +41,11 @@ public final class Log {
      */
     public static synchronized Log getInstance() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        if (instance == null) {
+            instance = new Log();
+        }
+
+        return instance;
     }
 
     /**
@@ -54,6 +57,12 @@ public final class Log {
      */
     public void logEvent(String message) {
         // TODO: implement this method as described in the Javadoc above.
+        String timestamp = LocalDateTime.now().format(TIMESTAMP_FORMAT);
+
+        String logEntry = "[" + timestamp + "] " 
+                + message + System.lineSeparator();
+
+        buffer.append(logEntry);
     }
 
     /**
@@ -61,7 +70,7 @@ public final class Log {
      */
     public String getLogContents() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return buffer.toString();
     }
 
     /**
@@ -74,6 +83,12 @@ public final class Log {
      */
     public void writeToFile(String filePath) throws IOException {
         // TODO: implement this method as described in the Javadoc above.
+        try (OutputStreamWriter writer = new OutputStreamWriter(
+                new FileOutputStream(filePath),
+                StandardCharsets.UTF_8)) {
+
+            writer.write(getLogContents());
+        }
     }
 
     /**
@@ -83,5 +98,6 @@ public final class Log {
      */
     public void clear() {
         // TODO: implement this method as described in the Javadoc above.
+        buffer.setLength(0);
     }
 }
