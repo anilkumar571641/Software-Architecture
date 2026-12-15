@@ -12,11 +12,11 @@ package model;
  */
 public final class ProcessingResult {
 
-    private boolean success;
-    private String message;
-    private Customer customer;
-    private Parcel parcel;
-    private double fee;
+    private final boolean success;
+    private final String message;
+    private final Customer customer;
+    private final Parcel parcel;
+    private final double fee;
 
     /**
      * Private constructor: instances are created only through the static
@@ -24,6 +24,11 @@ public final class ProcessingResult {
      */
     private ProcessingResult(boolean success, String message, Customer customer, Parcel parcel, double fee) {
         // TODO: implement this constructor as described in the Javadoc above.
+        this.success = success;
+        this.message = message;
+        this.customer = customer;
+        this.parcel = parcel;
+        this.fee = fee;
     }
 
     /**
@@ -37,7 +42,15 @@ public final class ProcessingResult {
      */
     public static ProcessingResult success(Customer customer, Parcel parcel, double fee) {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        String message = String.format(
+                java.util.Locale.UK,
+                "Parcel %s collected by %s, fee £%.2f",
+                parcel.getId(),
+                customer.getName(),
+                fee
+        );
+
+        return new ProcessingResult(true, message, customer, parcel, fee);
     }
 
     /**
@@ -49,7 +62,7 @@ public final class ProcessingResult {
      */
     public static ProcessingResult failure(String message) {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return new ProcessingResult(false, message, null, null, 0.0);
     }
 
     /**
@@ -57,7 +70,7 @@ public final class ProcessingResult {
      */
     public boolean isSuccess() {
         // TODO: implement this method as described in the Javadoc above.
-        return false; // placeholder so that the class compiles: replace it
+        return success;
     }
 
     /**
@@ -65,7 +78,7 @@ public final class ProcessingResult {
      */
     public String getMessage() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return message;
     }
 
     /**
@@ -73,7 +86,7 @@ public final class ProcessingResult {
      */
     public Customer getCustomer() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return customer;
     }
 
     /**
@@ -81,7 +94,7 @@ public final class ProcessingResult {
      */
     public Parcel getParcel() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return parcel;
     }
 
     /**
@@ -89,7 +102,7 @@ public final class ProcessingResult {
      */
     public double getFee() {
         // TODO: implement this method as described in the Javadoc above.
-        return 0.0; // placeholder so that the class compiles: replace it
+        return fee;
     }
 
     /**
@@ -98,6 +111,6 @@ public final class ProcessingResult {
     @Override
     public String toString() {
         // TODO: implement this method as described in the Javadoc above.
-        return null; // placeholder so that the class compiles: replace it
+        return message;
     }
 }
